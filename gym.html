@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6-Day PPL Hypertrophy Plan</title>
+    <style>
+        :root {
+            --bg-dark: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --accent: #ff4757;
+            --free-weight: #3742fa;
+            --machine: #2ed573;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 3rem;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') center/cover;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .tag.free { background-color: var(--free-weight); }
+        .tag.machine { background-color: var(--machine); }
+
+        .day-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-top: 4px solid var(--accent);
+        }
+
+        .day-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #2a2a2a;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        tr:hover {
+            background-color: #252525;
+        }
+
+        .target-col {
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* Clickable cells */
+        .exercise-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer; /* Changes cursor to a pointing hand */
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .exercise-cell:hover {
+            transform: scale(1.02);
+            background-color: #2a2a2a;
+        }
+
+        .exercise-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: #2a2a2a;
+        }
+
+        /* Modal (Lightbox) Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.85); /* Dark transparent background */
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80vh;
+            margin-top: 5vh;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border: 2px solid var(--accent);
+        }
+
+        #caption {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 700px;
+            text-align: center;
+            color: #fff;
+            padding: 15px 0;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: var(--accent);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            th { display: none; }
+            tr {
+                margin-bottom: 1.5rem;
+                border: 1px solid #333;
+                border-radius: 8px;
+            }
+            td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid #333;
+                text-align: right;
+            }
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: var(--text-muted);
+                text-align: left;
+                flex: 1;
+            }
+            .exercise-cell {
+                flex-direction: row-reverse;
+                text-align: right;
+            }
+            .close {
+                top: 10px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>6-Day PPL Split</h1>
+        <p>Push / Pull / Legs • Hypertrophy Focused</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="legend">
+            <span><span class="tag free">Free Weight</span> Original Challenge</span>
+            <span><span class="tag machine">Machine</span> Stable & Beginner Friendly</span>
+        </div>
+
+        <!-- Day 1: Push A -->
+        <div class="day-card">
+            <h2 class="day-title">💪 Day 1: Push A <span style="font-size: 1rem; color: #a0a0a0; font-weight: normal;">(Chest/Shoulders/Triceps)</span></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Original (Free Weight)</th>
+                        <th>Stable (Machine/Cable)</th>
+                        <th>Sets</th>
+                        <th>Reps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Target" class="target-col">Heavy Chest</td>
+                        <td data-label="Original">
+                            <!-- Notice the onclick function added here -->
+                            <div class="exercise-cell" onclick="openModal('https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bench-Press.gif', 'Barbell Bench Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Bench Press" class="exercise-img">
+                                <span class="tag free">Barbell Bench Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <!-- And here -->
+                            <div class="exercise-cell" onclick="openModal('https://gmwdfitness.com/cdn/shop/files/gmwd-bench-press-machine-v1-main-with-plates.jpg?v=1723613708&width=800', 'Flat Machine Chest Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Machine Press" class="exercise-img">
+                                <span class="tag machine">Flat Machine Chest Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">6-8</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Chest Stretch</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/oJXOnsC72qMAAAAM/crussifixo-no-banco-com-halteres.gif', 'Dumbbell Flyes')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="DB Fly" class="exercise-img">
+                                <span class="tag free">Dumbbell Flyes</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://gymvisual.com/img/p/2/4/7/6/0/24760.gif', 'Cable Chest Flyes')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Cable Fly" class="exercise-img">
+                                <span class="tag machine">Cable Chest Flyes</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Heavy Shoulders</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://gymvisual.com/img/p/2/4/9/5/0/24950.gif', 'Standing Barbell Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="OHP" class="exercise-img">
+                                <span class="tag free">Standing Barbell Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://gymvisual.com/img/p/6/3/6/1/6361.gif', 'Machine Shoulder Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Machine OHP" class="exercise-img">
+                                <span class="tag machine">Machine Shoulder Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">8-10</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Side Delts</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://gymvisual.com/img/p/1/8/6/5/2/18652.gif', 'DB Lateral Raises')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="DB Lateral" class="exercise-img">
+                                <span class="tag free">DB Lateral Raises</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://gymvisual.com/img/p/4/9/2/5/4925.gif', 'Cable Lateral Raises')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Cable Lateral" class="exercise-img">
+                                <span class="tag machine">Cable Lateral Raises</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">15-20</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Triceps</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://gymvisual.com/img/p/8/8/0/6/8806.gif', 'DB Overhead Extension')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Tricep Ext" class="exercise-img">
+                                <span class="tag free">DB Overhead Extension</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://gymvisual.com/img/p/1/8/5/9/6/18596.gif', 'Cable Overhead Extension')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Tricep Ext" class="exercise-img">
+                                <span class="tag machine">Cable Overhead Extension</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Day 2: Pull A -->
+        <div class="day-card">
+            <h2 class="day-title">🦍 Day 2: Pull A <span style="font-size: 1rem; color: #a0a0a0; font-weight: normal;">(Back/Biceps)</span></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Original (Free Weight)</th>
+                        <th>Stable (Machine/Cable)</th>
+                        <th>Sets</th>
+                        <th>Reps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Target" class="target-col">Heavy Back</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/5pl2mRtGpbgAAAAM/prezentace.gif', 'Bent-Over Barbell Row')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Barbell Row" class="exercise-img">
+                                <span class="tag free">Bent-Over Barbell Row</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/ft6FHrqty-8AAAAM/remada-pronada-maquina.gif', 'Chest-Supported Machine Row')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Supported Row" class="exercise-img">
+                                <span class="tag machine">Chest-Supported Machine Row</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">6-8</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Back Width</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/L62Ej72hDmkAAAAM/cat-exercise.gif', 'Pull-ups')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Pull-ups" class="exercise-img">
+                                <span class="tag free">Pull-ups</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/uXjg0OFkD2gAAAAM/pull-ups-workout.gif', 'Assisted Pull-up Machine')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Assisted Pull-ups" class="exercise-img">
+                                <span class="tag machine">Assisted Pull-up Machine</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">8-10</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Lats</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/AR6A1jMcnE8AAAAM/lat-pull-down.gif', 'Lat Pulldowns')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Lat Pulldown" class="exercise-img">
+                                <span class="tag free">Lat Pulldowns</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/AR6A1jMcnE8AAAAM/lat-pull-down.gif', 'Lat Pulldowns')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Lat Pulldown" class="exercise-img">
+                                <span class="tag machine">(Same) Lat Pulldowns</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Biceps</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/RL3CbJbPvhwAAAAM/standing-barbell-biceps-curl.gif', 'Barbell Bicep Curls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Barbell Curl" class="exercise-img">
+                                <span class="tag free">Barbell Bicep Curls</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/rkexMgK5nn8AAAAM/reverse-cable-arm-curl.gif', 'Cable Bicep Curls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Cable Curl" class="exercise-img">
+                                <span class="tag machine">Cable Bicep Curls</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Brachialis</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/iO6D-DBFRTcAAAAM/dumbell-hammer-curls.gif', 'DB Hammer Curls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="DB Hammer" class="exercise-img">
+                                <span class="tag free">DB Hammer Curls</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/EvRk-r-4dlwAAAAM/rope-hammar.gif', 'Cable Rope Hammer Curls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Cable Hammer" class="exercise-img">
+                                <span class="tag machine">Cable Rope Hammer Curls</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">12-15</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Day 3: Legs A -->
+        <div class="day-card">
+            <h2 class="day-title">🦵 Day 3: Legs A <span style="font-size: 1rem; color: #a0a0a0; font-weight: normal;">(Quad Focus)</span></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Original (Free Weight)</th>
+                        <th>Stable (Machine/Cable)</th>
+                        <th>Sets</th>
+                        <th>Reps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Target" class="target-col">Heavy Quads</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/Pfj8vy41k-0AAAAM/gym.gif', 'Barbell Back Squat')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Back Squat" class="exercise-img">
+                                <span class="tag free">Barbell Back Squat</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/yvyaUSnqMXQAAAAM/agachamento-goblet-com-haltere.gif', 'Dumbbell Goblet Squats')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Goblet Squat" class="exercise-img">
+                                <span class="tag machine">Dumbbell Goblet Squats</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">6-8</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Hamstrings</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/zQJNK6mf0iIAAAAM/matteo-rdl-bwf.gif', 'Barbell RDLs')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Barbell RDL" class="exercise-img">
+                                <span class="tag free">Barbell RDLs</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://liftmanual.com/wp-content/uploads/2023/04/45-degrees-back-extension.webp', '45-Degree Back Extension')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Back Ext" class="exercise-img">
+                                <span class="tag machine">45-Degree Back Extension</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">8-10</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Overall Leg</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/yBaS_oBgidsAAAAM/gym.gif', 'Leg Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Leg Press" class="exercise-img">
+                                <span class="tag free">Leg Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/yBaS_oBgidsAAAAM/gym.gif', 'Leg Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Leg Press" class="exercise-img">
+                                <span class="tag machine">(Same) Leg Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Quads</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/oWyRxSpXIvsAAAAM/grym-fail-leg-day.gif', 'Leg Extensions')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Leg Ext" class="exercise-img">
+                                <span class="tag free">Leg Extensions</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/bqKtsSuqilQAAAAM/gym.gif', 'Leg Extensions')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Leg Ext" class="exercise-img">
+                                <span class="tag machine">(Same) Leg Extensions</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">12-15</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Calves</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/7lh5yt8AO0gAAAAM/gym.gif', 'Standing Calf Raises')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Calf Raise" class="exercise-img">
+                                <span class="tag free">Standing Calf Raises</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/dE7yo5T973EAAAAM/calves-raise.gif', 'Leg Press Calf Raises')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Leg Press Calf" class="exercise-img">
+                                <span class="tag machine">Leg Press Calf Raises</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">15-20</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Day 4: Push B -->
+        <div class="day-card">
+            <h2 class="day-title">💪 Day 4: Push B <span style="font-size: 1rem; color: #a0a0a0; font-weight: normal;">(Chest/Shoulders/Triceps)</span></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Original (Free Weight)</th>
+                        <th>Stable (Machine/Cable)</th>
+                        <th>Sets</th>
+                        <th>Reps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Target" class="target-col">Upper Chest</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/mXQJeQyJCi4AAAAM/bench-press-regular-bench-press.gif', 'Incline DB Bench Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Incline DB" class="exercise-img">
+                                <span class="tag free">Incline DB Bench Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/2eqEvsYtMMIAAAAM/chest-press-dwayne-johnson.gif', 'Incline Machine Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Incline Machine" class="exercise-img">
+                                <span class="tag machine">Incline Machine Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">8-10</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Inner Chest</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/oJXOnsC72qMAAAAM/crussifixo-no-banco-com-halteres.gif', 'Dumbbell Flyes')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="DB Fly" class="exercise-img">
+                                <span class="tag free">Dumbbell Flyes</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/dZl54zeliHUAAAAM/zyzz-gym.gif', 'Cable Chest Flyes')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Cable Fly" class="exercise-img">
+                                <span class="tag machine">Cable Chest Flyes</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Shoulders</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/9LkujMB7lc8AAAAM/5dumbbell-shoulders-press.gif', 'Seated DB Shoulder Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="DB Press" class="exercise-img">
+                                <span class="tag free">Seated DB Shoulder Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://fitnessprogramer.com/wp-content/uploads/2021/04/Lever-Shoulder-Press.gif', 'Machine Shoulder Press')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Machine Press" class="exercise-img">
+                                <span class="tag machine">Machine Shoulder Press</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">8-10</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Side Delts</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif', 'DB Lateral Raises')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="DB Lateral" class="exercise-img">
+                                <span class="tag free">DB Lateral Raises</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/nJyyTUIZRScAAAAM/que-onda.gif', 'Cable Lateral Raises')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Cable Lateral" class="exercise-img">
+                                <span class="tag machine">Cable Lateral Raises</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">15-20</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Triceps</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/Kj3K10KHPGgAAAAM/rope-push-down.gif', 'Tricep Rope Pushdowns')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Pushdown" class="exercise-img">
+                                <span class="tag free">Tricep Rope Pushdowns</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/Kj3K10KHPGgAAAAM/rope-push-down.gif', 'Tricep Rope Pushdowns')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Pushdown" class="exercise-img">
+                                <span class="tag machine">(Same) Rope Pushdowns</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Day 5: Pull B -->
+        <div class="day-card">
+            <h2 class="day-title">🦍 Day 5: Pull B <span style="font-size: 1rem; color: #a0a0a0; font-weight: normal;">(Back/Biceps)</span></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Original (Free Weight)</th>
+                        <th>Stable (Machine/Cable)</th>
+                        <th>Sets</th>
+                        <th>Reps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Target" class="target-col">Back Thick</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/LljWvds0NtsAAAAM/remo-t-con-barra-remo.gif', 'T-Bar Rows')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="T-Bar Row" class="exercise-img">
+                                <span class="tag free">T-Bar Rows</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif', 'Seated Cable Rows')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Cable Row" class="exercise-img">
+                                <span class="tag machine">Seated Cable Rows</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">8-10</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Back Width</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/VfwPJrw6tTEAAAAM/pulley-puxada-neutra.gif', 'Lat Pulldowns (Close Grip)')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Lat Pulldown" class="exercise-img">
+                                <span class="tag free">Lat Pulldowns (Close Grip)</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/hI6Koi1EXhcAAAAM/close-grip-pull-down.gif', 'Lat Pulldowns')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Lat Pulldown" class="exercise-img">
+                                <span class="tag machine">(Same) Lat Pulldowns</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Rear Delts</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/KB6iOIBt-MsAAAAM/planet-fitness.gif', 'Cable Face Pulls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Face Pulls" class="exercise-img">
+                                <span class="tag free">Cable Face Pulls</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/fUmzZiU_imsAAAAM/6reverse-machine-fly.gif', 'Reverse Pec Deck')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Reverse Pec" class="exercise-img">
+                                <span class="tag machine">Reverse Pec Deck</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">12-15</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Biceps</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/pXKe1wAZOlQAAAAM/b%C3%ADceps.gif', 'Alternating DB Curls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="DB Curl" class="exercise-img">
+                                <span class="tag free">Alternating DB Curls</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/DJ-GuvjNCwgAAAAM/bicep-curl.gif', 'Machine Preacher Curls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Machine Curl" class="exercise-img">
+                                <span class="tag machine">Machine Preacher Curls</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">10-12</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Day 6: Legs B -->
+        <div class="day-card">
+            <h2 class="day-title">🏃‍♂️ Day 6: Legs B <span style="font-size: 1rem; color: #a0a0a0; font-weight: normal;">(Hamstring/Glute Focus)</span></h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Original (Free Weight)</th>
+                        <th>Stable (Machine/Cable)</th>
+                        <th>Sets</th>
+                        <th>Reps</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Target" class="target-col">Heavy Hinge</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/BzgAaVzQS2AAAAAM/deadlift.gif', 'Deadlifts (Barbell)')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Deadlift" class="exercise-img">
+                                <span class="tag free">Deadlifts (Barbell)</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/kyOyzUcfIpMAAAAM/dumbbell-romanian.gif', 'Dumbbell RDLs')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="DB RDL" class="exercise-img">
+                                <span class="tag machine">Dumbbell RDLs</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">5-7</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Quads/Glutes</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/5P_Ar_LX0DQAAAAM/split-squat-exercise.gif', 'Bulgarian Split Squats')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Split Squat" class="exercise-img">
+                                <span class="tag free">Bulgarian Split Squats</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/6EHYNoQvSisAAAAM/fitness-squat.gif', 'Machine Hack Squat')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Hack Squat" class="exercise-img">
+                                <span class="tag machine">Machine Hack Squat</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">8-10</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Hamstrings</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/YtkG_5GRhjcAAAAM/leg-curl.gif', 'Hamstring Curls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Leg Curl" class="exercise-img">
+                                <span class="tag free">Hamstring Curls</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/YtkG_5GRhjcAAAAM/leg-curl.gif', 'Hamstring Curls')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Leg Curl" class="exercise-img">
+                                <span class="tag machine">(Same) Hamstring Curls</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">3</td>
+                        <td data-label="Reps">12-15</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Target" class="target-col">Calves</td>
+                        <td data-label="Original">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/dE7yo5T973EAAAAM/calves-raise.gif', 'Seated Calf Raises')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Free" alt="Seated Calf" class="exercise-img">
+                                <span class="tag free">Seated Calf Raises</span>
+                            </div>
+                        </td>
+                        <td data-label="Stable">
+                            <div class="exercise-cell" onclick="openModal('https://media.tenor.com/dE7yo5T973EAAAAM/calves-raise.gif', 'Seated Calf Raises')">
+                                <img src="https://placehold.co/80x80/2a2a2a/a0a0a0?text=Machine" alt="Seated Calf" class="exercise-img">
+                                <span class="tag machine">(Same) Seated Calf Raises</span>
+                            </div>
+                        </td>
+                        <td data-label="Sets">4</td>
+                        <td data-label="Reps">15-20</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- The Image Modal (Lightbox) -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="expandedImg">
+        <div id="caption"></div>
+    </div>
+
+    <script>
+        // Get modal elements
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("expandedImg");
+        const captionText = document.getElementById("caption");
+        const closeBtn = document.getElementsByClassName("close")[0];
+
+        // Function to open the modal
+        function openModal(imgSrc, exerciseName) {
+            modal.style.display = "block";
+            modalImg.src = imgSrc;
+            captionText.innerHTML = exerciseName;
+        }
+
+        // Close when clicking the 'x'
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Close when clicking anywhere on the dark background
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
